@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário- Ana Karolina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+       <img class="baloes" src="imagem/balao_de_festa.png" alt="Balões de festa">
+        <div class="card">
+            <h1>Feliz aniversário, Ana Karolina</h1>
+            <p>
+                 Hoje é dia de celebrar a sua vida, o seu brilho e a alegria que você espalha!  
+                Que este novo ciclo traga ainda mais sonhos realizados.  
+                Você é especial demais! 🎂✨  
+            </p>
+
+            <a href="#" class="btn" id="btnComemorar">>Comemorar 🎈</a>
+        </div>
+
+        <div class="confetes"></div>
+    </div>
+
+    <script>
+        function criarConfete() {
+    const confete = document.createElement("div");
+    confete.classList.add("confete");
+
+    // Define posição inicial aleatória
+    confete.style.left = Math.random() * window.innerWidth + "px";
+
+    // Tamanho aleatório
+    confete.style.width = confete.style.height = (Math.random() * 8 + 6) + "px";
+
+    // Cor aleatória
+    const cores = ["#ff3e9d", "#ffd500", "#2ecc71", "#3498db", "#ff5722", "#9b59b6"];
+    confete.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+
+    document.body.appendChild(confete);
+
+    // Remove após animação
+    setTimeout(() => {
+        confete.remove();
+    }, 2000);
+}
+
+document.getElementById("btnComemorar").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // Criar vários confetes
+    for (let i = 0; i < 40; i++) {
+        setTimeout(criarConfete, i * 20);
+    }
+});
+    </script>
+</body>
+</html>
